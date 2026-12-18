@@ -1,0 +1,82 @@
+{
+    "framework": "XPhish",
+    "model_name": "Gaussian Naive Bayes",
+    "model_parameters": {
+        "var_smoothing": 1e-09
+    },
+    "feature_selection": "All Features",
+    "feature_count": 30,
+    "features": [
+        "url_length",
+        "domain_length",
+        "path_length",
+        "query_length",
+        "tld_length",
+        "dot_count",
+        "hyphen_count",
+        "underscore_count",
+        "slash_count",
+        "question_count",
+        "equal_count",
+        "at_count",
+        "ampersand_count",
+        "percent_count",
+        "digit_count",
+        "letter_count",
+        "special_char_count",
+        "digit_ratio",
+        "letter_ratio",
+        "special_char_ratio",
+        "url_entropy",
+        "subdomain_count",
+        "has_ip_address",
+        "https_flag",
+        "has_hyphen_in_domain",
+        "suspicious_keyword_count",
+        "query_param_count",
+        "path_segment_count",
+        "url_token_count",
+        "suspicious_file_extension"
+    ],
+    "sample_weighting": "W1 - Unweighted",
+    "decision_threshold": 0.5,
+    "training_datasets": [
+        "LegitPhish",
+        "StealthPhisher2025",
+        "CompPhish"
+    ],
+    "external_dataset": "PhishBench",
+    "label_mapping": {
+        "0": "Legitimate",
+        "1": "Phishing"
+    },
+    "target_column": "label",
+    "group_column": "domain_group",
+    "random_state": 42,
+    "selection_objective": {
+        "balanced_accuracy_weight": 0.5,
+        "f1_score_weight": 0.5
+    },
+    "development_performance": {
+        "mean_accuracy": 0.8942417149346268,
+        "mean_f1_score": 0.847416214027954,
+        "mean_balanced_accuracy": 0.8927862078920891,
+        "mean_roc_auc": 0.9346314318204852,
+        "mean_false_positive_rate": 0.09272851549069887,
+        "mean_selection_score": 0.8701012109600216,
+        "worst_dataset_score": 0.726209962171753
+    },
+    "external_evaluation_protocol": {
+        "remove_exact_url_overlap": true,
+        "remove_shared_domain_groups": true,
+        "allow_external_model_tuning": false
+    },
+    "explainability_methods": [
+        "SHAP",
+        "LIME"
+    ],
+    "sklearn_version": "1.6.1",
+    "configuration_frozen": true,
+    "external_evaluation_completed": false,
+    "frozen_at_utc": "2026-12-17T16:14:08.847879+00:00"
+}
