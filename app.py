@@ -3,7 +3,9 @@ import json
 from pathlib import Path
 
 import joblib
+import numpy as np
 import pandas as pd
+import shap
 import streamlit as st
 
 from feature_extractor import extract_url_features, recover_url
@@ -36,12 +38,6 @@ st.markdown("""
     color: white;
     margin-bottom: 5px;
 }
-.result {
-    padding: 20px;
-    border-radius: 12px;
-    background: white;
-    border: 1px solid #dce3ed;
-}
 </style>
 """, unsafe_allow_html=True)
 
@@ -54,7 +50,27 @@ def load_model():
     return model, config
 
 
+@st.cache_data
+def load_background():
+    return pd.read_csv(BASE_DIR / "SHAP_Background_Features.csv")
+
+
+@st.cache_resource
+def load_explainer():
+    background = load_background()
+    features = config["features"]
+
+    def phishing_log_odds(data):
+        frame = pd.DataFrame(data, columns=features)
+        probabilities = model.predict_proba(frame)
+        probabilities = np.clip(probabilities, 1e-15, 1 - 1e-15)
+        return np.log(probabilities[:, 1] / probabilities[:, 0])
+
+    return shap.KernelExplainer(phishing_log_odds, background)
+
+
 model, config = load_model()
+background = load_background()
 
 st.markdown("""
 <div class="hero">
@@ -134,8 +150,70 @@ if st.button("🔍 Analyze URL", type="primary", use_container_width=True):
                         hide_index=True
                     )
 
+                st.divider()
+                st.subheader("🔎 Explainable AI – SHAP Analysis")
+                st.write(
+                    "This explanation shows how each URL feature contributes "
+                    "to the model's phishing log-odds output."
+                )
+
+                with st.spinner("Generating SHAP explanation..."):
+                    explainer = load_explainer()
+                    shap_values = explainer.shap_values(
+                        input_data,
+                        nsamples=256,
+                        silent=True
+                    )
+
+                if isinstance(shap_values, list):
+                    shap_values = shap_values[0]
+
+                contributions = np.asarray(shap_values).reshape(-1)
+
+                explanation_df = pd.DataFrame({
+                    "Feature": config["features"],
+                    "SHAP Value": contributions
+                })
+
+                explanation_df["Impact"] = np.where(
+                    explanation_df["SHAP Value"] > 0,
+                    "Increases phishing risk",
+                    "Decreases phishing risk"
+                )
+
+                explanation_df["Absolute Impact"] = (
+                    explanation_df["SHAP Value"].abs()
+                )
+
+                explanation_df = explanation_df.sort_values(
+                    "Absolute Impact",
+                    ascending=False
+                )
+
+                st.caption(
+                    "Positive SHAP values push the prediction towards phishing; "
+                    "negative values push it towards legitimate."
+                )
+
+                st.bar_chart(
+                    explanation_df.set_index("Feature")["SHAP Value"].head(10)
+                )
+
+                st.dataframe(
+                    explanation_df[
+                        ["Feature", "SHAP Value", "Impact"]
+                    ].round(5),
+                    use_container_width=True,
+                    hide_index=True
+                )
+
+                st.caption(
+                    "Method: Kernel SHAP with the saved 1,000-record background "
+                    "dataset and 256 sampling evaluations. Values are approximate."
+                )
+
             except Exception as e:
-                st.error(f"Analysis failed: {type(e).__name__}")
+                st.error(f"Analysis failed: {type(e).__name__}: {e}")
 
 st.divider()
 
@@ -152,7 +230,7 @@ with right:
     st.subheader("Technology")
     st.write(
         "Python · Scikit-learn · Gaussian Naive Bayes · "
-        "Streamlit · Explainable AI research"
+        "Streamlit · SHAP Explainable AI"
     )
 
 st.warning(
