@@ -1,0 +1,133 @@
+{
+  "model_name": "XGBoost (XGB_Depth8)",
+  "xgboost_version": "3.2.0",
+  "sklearn_version": "1.8.0",
+  "best_params": {
+    "n_estimators": 800,
+    "max_depth": 8,
+    "learning_rate": 0.06,
+    "subsample": 0.85,
+    "colsample_bytree": 0.85,
+    "min_child_weight": 2,
+    "reg_alpha": 0.2,
+    "reg_lambda": 2.0,
+    "best_iteration": 757
+  },
+  "training_records_total": 255417,
+  "training_records_fit": 204333,
+  "validation_records": 51084,
+  "unique_domain_groups": 165888,
+  "model_size_bytes": 6298183,
+  "model_sha256": "5bad3ac6fe57c053a64625b3d81569249d91e7a33f41faa9d278306fcd09532d",
+  "internal_validation_metrics": {
+    "n": 51084,
+    "tn": 23247,
+    "fp": 2621,
+    "fn": 1871,
+    "tp": 23345,
+    "threshold": 0.5,
+    "accuracy": 91.2066,
+    "precision": 89.906,
+    "recall": 92.5801,
+    "f1_score": 91.2235,
+    "specificity": 89.8678,
+    "balanced_accuracy": 91.2239,
+    "roc_auc": 0.972226,
+    "average_precision": 0.972525,
+    "fpr": 10.1322,
+    "fnr": 7.4199,
+    "mcc": 0.824525
+  },
+  "external_metrics": {
+    "n": 1634,
+    "tn": 0,
+    "fp": 814,
+    "fn": 5,
+    "tp": 815,
+    "threshold": 0.5,
+    "accuracy": 49.8776,
+    "precision": 50.0307,
+    "recall": 99.3902,
+    "f1_score": 66.5578,
+    "specificity": 0.0,
+    "balanced_accuracy": 49.6951,
+    "roc_auc": 0.478515,
+    "average_precision": 0.630032,
+    "fpr": 100.0,
+    "fnr": 0.6098,
+    "mcc": -0.055199
+  },
+  "treeshap_top8": [
+    {
+      "feature": "path_length",
+      "mean_abs_shap": 1.9173
+    },
+    {
+      "feature": "slash_count",
+      "mean_abs_shap": 1.4227
+    },
+    {
+      "feature": "tld_length",
+      "mean_abs_shap": 1.2409
+    },
+    {
+      "feature": "https_flag",
+      "mean_abs_shap": 0.7002
+    },
+    {
+      "feature": "path_segment_count",
+      "mean_abs_shap": 0.6873
+    },
+    {
+      "feature": "special_char_count",
+      "mean_abs_shap": 0.4716
+    },
+    {
+      "feature": "url_token_count",
+      "mean_abs_shap": 0.4668
+    },
+    {
+      "feature": "subdomain_count",
+      "mean_abs_shap": 0.3676
+    }
+  ],
+  "live_probes": [
+    {
+      "url": "https://www.wikipedia.org",
+      "label": "Legitimate",
+      "phishing_probability": 0.00469
+    },
+    {
+      "url": "https://google.com",
+      "label": "Phishing",
+      "phishing_probability": 0.993508
+    },
+    {
+      "url": "https://www.microsoft.com/en-us",
+      "label": "Phishing",
+      "phishing_probability": 0.99896
+    },
+    {
+      "url": "https://github.com/torvalds/linux",
+      "label": "Phishing",
+      "phishing_probability": 0.999655
+    },
+    {
+      "url": "https://stackoverflow.com/questions",
+      "label": "Phishing",
+      "phishing_probability": 0.999199
+    },
+    {
+      "url": "http://192.168.1.50/login-verify/update.exe?cmd=confirm",
+      "label": "Phishing",
+      "phishing_probability": 0.999763
+    },
+    {
+      "url": "http://paypal-secure-login.com/account/reset",
+      "label": "Phishing",
+      "phishing_probability": 0.998995
+    }
+  ],
+  "total_pipeline_seconds": 112.2,
+  "trained_at_utc": "2026-12-27T16:25:08.647280+00:00"
+}

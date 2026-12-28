@@ -1,0 +1,6 @@
+data/
+__pycache__/
+*.pyc
+xphish.db
+train_pipeline.py
+train_xgboost.py

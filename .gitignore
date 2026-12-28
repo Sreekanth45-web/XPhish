@@ -1,0 +1,9 @@
+backend/data/
+backend/__pycache__/
+backend/*.pyc
+backend/xphish.db
+frontend/node_modules/
+frontend/dist/
+frontend/.vercel/
+.env
+.env.local

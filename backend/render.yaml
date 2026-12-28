@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: xphish-backend
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: XPHISH_SECRET_KEY
+        generateValue: true

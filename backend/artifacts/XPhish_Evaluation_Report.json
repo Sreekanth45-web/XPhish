@@ -1,0 +1,114 @@
+{
+  "trained_from": "backend/data/ (real CSVs)",
+  "total_pipeline_seconds": 20.95,
+  "external_metrics": {
+    "n": 1637,
+    "tn": 817,
+    "fp": 0,
+    "fn": 324,
+    "tp": 496,
+    "accuracy": 80.2077,
+    "precision": 100.0,
+    "recall": 60.4878,
+    "f1_score": 75.3799,
+    "specificity": 100.0,
+    "balanced_accuracy": 80.2439,
+    "roc_auc": 0.861408,
+    "average_precision": 0.916593,
+    "fpr": 0.0,
+    "fnr": 39.5122,
+    "mcc": 0.658115
+  },
+  "cv_5fold": {
+    "mean_accuracy": 0.6194013999999999,
+    "mean_f1_score": 0.4195448,
+    "mean_balanced_accuracy": 0.6165836,
+    "mean_roc_auc": 0.7694834,
+    "mean_false_positive_rate": 0.044251599999999995
+  },
+  "lime_audit": {
+    "evaluated_instances": 40,
+    "average_r2": 0.0097,
+    "approximation_error": 0.6174,
+    "prediction_agreement_pct": 32.5
+  },
+  "kernel_shap_top5": [
+    {
+      "feature": "url_entropy",
+      "mean_abs_shap": 1.1006
+    },
+    {
+      "feature": "special_char_ratio",
+      "mean_abs_shap": 0.5272
+    },
+    {
+      "feature": "suspicious_keyword_count",
+      "mean_abs_shap": 0.3535
+    },
+    {
+      "feature": "ampersand_count",
+      "mean_abs_shap": 0.2203
+    },
+    {
+      "feature": "query_length",
+      "mean_abs_shap": 0.1755
+    }
+  ],
+  "training_metadata": {
+    "framework": "XPhish",
+    "model_name": "Gaussian Naive Bayes",
+    "model_parameters": {
+      "var_smoothing": 1e-09
+    },
+    "training_records": 116766,
+    "legitimate_records": 58868,
+    "phishing_records": 57898,
+    "unique_domain_groups": 81049,
+    "feature_count": 30,
+    "features": [
+      "url_length",
+      "domain_length",
+      "path_length",
+      "query_length",
+      "tld_length",
+      "dot_count",
+      "hyphen_count",
+      "underscore_count",
+      "slash_count",
+      "question_count",
+      "equal_count",
+      "at_count",
+      "ampersand_count",
+      "percent_count",
+      "digit_count",
+      "letter_count",
+      "special_char_count",
+      "digit_ratio",
+      "letter_ratio",
+      "special_char_ratio",
+      "url_entropy",
+      "subdomain_count",
+      "has_ip_address",
+      "https_flag",
+      "has_hyphen_in_domain",
+      "suspicious_keyword_count",
+      "query_param_count",
+      "path_segment_count",
+      "url_token_count",
+      "suspicious_file_extension"
+    ],
+    "training_datasets": [
+      "StealthPhisher",
+      "PhishingSiteURLs",
+      "MaliciousPhish"
+    ],
+    "decision_threshold": 0.5,
+    "training_time_seconds": 0.0933,
+    "model_size_bytes": 2487,
+    "model_sha256": "a12d3e2fef6fbda3e45533230d49bef569febb7fcdfb4f2db44ea662a55f5516",
+    "sklearn_version": "1.8.0",
+    "external_dataset": "PhishingFeatures_External",
+    "external_dataset_used_for_training": false,
+    "external_evaluation_completed": true
+  }
+}

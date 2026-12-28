@@ -1,0 +1,74 @@
+{
+  "framework": "XPhish",
+  "model_name": "Gaussian Naive Bayes",
+  "model_parameters": {
+    "var_smoothing": 1e-09
+  },
+  "feature_selection": "All Features",
+  "feature_count": 30,
+  "features": [
+    "url_length",
+    "domain_length",
+    "path_length",
+    "query_length",
+    "tld_length",
+    "dot_count",
+    "hyphen_count",
+    "underscore_count",
+    "slash_count",
+    "question_count",
+    "equal_count",
+    "at_count",
+    "ampersand_count",
+    "percent_count",
+    "digit_count",
+    "letter_count",
+    "special_char_count",
+    "digit_ratio",
+    "letter_ratio",
+    "special_char_ratio",
+    "url_entropy",
+    "subdomain_count",
+    "has_ip_address",
+    "https_flag",
+    "has_hyphen_in_domain",
+    "suspicious_keyword_count",
+    "query_param_count",
+    "path_segment_count",
+    "url_token_count",
+    "suspicious_file_extension"
+  ],
+  "sample_weighting": "W1 - Unweighted",
+  "decision_threshold": 0.5,
+  "training_datasets": [
+    "StealthPhisher",
+    "PhishingSiteURLs",
+    "MaliciousPhish"
+  ],
+  "external_dataset": "PhishingFeatures_External",
+  "label_mapping": {
+    "0": "Legitimate",
+    "1": "Phishing"
+  },
+  "random_state": 42,
+  "development_performance": {
+    "mean_accuracy": 0.6194013999999999,
+    "mean_f1_score": 0.4195448,
+    "mean_balanced_accuracy": 0.6165836,
+    "mean_roc_auc": 0.7694834,
+    "mean_false_positive_rate": 0.044251599999999995
+  },
+  "external_evaluation_protocol": {
+    "remove_exact_url_overlap": true,
+    "allow_external_model_tuning": false
+  },
+  "explainability_methods": [
+    "Exact GNB LLR",
+    "SHAP",
+    "LIME"
+  ],
+  "sklearn_version": "1.8.0",
+  "configuration_frozen": true,
+  "external_evaluation_completed": true,
+  "frozen_at_utc": "2026-12-25T11:11:59.315882+00:00"
+}
