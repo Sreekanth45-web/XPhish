@@ -7,9 +7,10 @@ and safely summarizes the raw datasets placed in the workspace `data/` folder.
 from pathlib import Path
 from typing import Any, Dict, List
 
-DATA_DIR = Path(__file__).resolve().parent / "data"
-if not DATA_DIR.exists():
-    DATA_DIR = Path(__file__).resolve().parents[2] / "data"
+_base = Path(__file__).resolve()
+DATA_DIR = _base.parent / "data"
+if not DATA_DIR.exists() and len(_base.parents) > 2:
+    DATA_DIR = _base.parents[2] / "data"
 
 _DATASET_STATS_CACHE: List[Dict[str, Any]] | None = None
 

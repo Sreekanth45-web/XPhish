@@ -25,9 +25,10 @@ from feature_extractor import extract_url_features, recover_url
 
 warnings.filterwarnings("ignore", category=UserWarning)
 
-DEPLOYMENT_DIR = Path(__file__).resolve().parent / "artifacts"
-if not (DEPLOYMENT_DIR / "XPhish_Final_Model.joblib").exists():
-    DEPLOYMENT_DIR = Path(__file__).resolve().parents[2] / "XPhish_Deployment (1)"
+_base = Path(__file__).resolve()
+DEPLOYMENT_DIR = _base.parent / "artifacts"
+if not (DEPLOYMENT_DIR / "XPhish_Final_Model.joblib").exists() and len(_base.parents) > 2:
+    DEPLOYMENT_DIR = _base.parents[2] / "XPhish_Deployment (1)"
 
 FEATURE_CATALOG: List[Dict[str, str]] = [
     # Length Descriptors (5)
