@@ -101,6 +101,9 @@ class XPhishModelService:
         self._kernel_explainer = None
         self._lime_explainer = None
 
+        self.xgb_path = deployment_dir / "XPhish_XGBoost_Model.joblib"
+        self.xgb_model = joblib.load(self.xgb_path) if self.xgb_path.exists() else None
+
         # Precompute exact GaussianNB per-feature log-likelihood ratio expectations over background
         bg_vals = self.background_df.to_numpy(dtype=np.float64)
         self._bg_feature_means = bg_vals.mean(axis=0)
@@ -224,7 +227,22 @@ class XPhishModelService:
 
         used_method = "exact_gnb"
         surrogate_metrics = None
-        if method == "kernel_shap":
+        if method == "xgboost_treeshap" and self.xgb_model is not None:
+            import xgboost as xgb
+
+            x_f32 = input_df.astype(np.float32)
+            probs = self.xgb_model.predict_proba(x_f32)[0]
+            phishing_prob = float(probs[1])
+            legitimate_prob = float(probs[0])
+            prediction = 1 if phishing_prob >= self.threshold else 0
+            label = "Phishing" if prediction == 1 else "Legitimate"
+            dmat = xgb.DMatrix(x_f32, feature_names=self.features)
+            contributions = np.asarray(
+                self.xgb_model.get_booster().predict(dmat, pred_contribs=True)[0, :-1],
+                dtype=np.float64,
+            )
+            used_method = "xgboost_treeshap"
+        elif method == "kernel_shap":
             try:
                 explainer = self._get_kernel_explainer()
                 sv = explainer.shap_values(input_df, nsamples=256, silent=True)

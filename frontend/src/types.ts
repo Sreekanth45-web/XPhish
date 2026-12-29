@@ -6,7 +6,7 @@ export type PageId =
   | 'about'
   | 'contact';
 
-export type ExplanationMethod = 'exact_gnb' | 'kernel_shap' | 'lime';
+export type ExplanationMethod = 'exact_gnb' | 'kernel_shap' | 'lime' | 'xgboost_treeshap';
 
 export interface CybersecuritySignal {
   code: string;

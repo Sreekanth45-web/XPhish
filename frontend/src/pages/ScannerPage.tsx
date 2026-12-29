@@ -256,6 +256,7 @@ export const ScannerPage: React.FC<ScannerPageProps> = ({
                   <option value="exact_gnb">Exact GNB Log-Odds (Fast)</option>
                   <option value="kernel_shap">Kernel SHAP (256 samples)</option>
                   <option value="lime">LIME Local Surrogate (with R²)</option>
+                  <option value="xgboost_treeshap">XGBoost + TreeSHAP (91.2% Val Acc)</option>
                 </select>
 
                 <button
@@ -325,11 +326,13 @@ export const ScannerPage: React.FC<ScannerPageProps> = ({
                         {result.inference_ms} ms
                       </span>
                       <span className="text-xs font-mono px-2 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
-                        {result.explanation_method === 'kernel_shap'
-                          ? 'Kernel SHAP (256)'
-                          : result.explanation_method === 'lime'
-                            ? 'LIME Surrogate'
-                            : 'Exact GNB Log-Odds'}
+                        {result.explanation_method === 'xgboost_treeshap'
+                          ? 'XGBoost + TreeSHAP'
+                          : result.explanation_method === 'kernel_shap'
+                            ? 'Kernel SHAP (256)'
+                            : result.explanation_method === 'lime'
+                              ? 'LIME Surrogate'
+                              : 'Exact GNB Log-Odds'}
                       </span>
                       {result.surrogate_metrics && (
                         <span className="text-xs font-mono px-2 py-0.5 rounded bg-amber-500/15 text-amber-600 dark:text-amber-300 border border-amber-500/25">

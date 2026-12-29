@@ -73,13 +73,13 @@ def require_user(user: Optional[Dict[str, Any]] = Depends(get_optional_user)) ->
 
 class AnalyzeRequest(BaseModel):
     url: str = Field(..., min_length=1, max_length=4096)
-    method: Literal["exact_gnb", "kernel_shap", "lime"] = "exact_gnb"
+    method: Literal["exact_gnb", "kernel_shap", "lime", "xgboost_treeshap"] = "exact_gnb"
     save: bool = True
 
 
 class BatchAnalyzeRequest(BaseModel):
     urls: List[str] = Field(..., min_length=1, max_length=100)
-    method: Literal["exact_gnb", "kernel_shap", "lime"] = "exact_gnb"
+    method: Literal["exact_gnb", "kernel_shap", "lime", "xgboost_treeshap"] = "exact_gnb"
 
 
 class ContactRequest(BaseModel):
